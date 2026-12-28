@@ -1,6 +1,17 @@
 # hop
 
-hop forwards mouse and keyboard input between two machines over a local network.
+**One keyboard and mouse for your Mac and your Windows PC.**
+
+Push the pointer off the edge of one screen and it appears on the other. The keyboard follows, and so does the clipboard. Everything stays on your local network and is encrypted.
+
+```mermaid
+flowchart LR
+  I["Keyboard and mouse"] --> A["Mac or Windows PC<br/>running hop"]
+  A -- "input: encrypted UDP" --> B["The other machine<br/>running hop"]
+  A <-- "handoff and clipboard: encrypted TCP" --> B
+```
+
+If you use Logitech devices with Easy-Switch, hop can switch the devices themselves instead of forwarding input.
 
 Latency budget: 1-3ms target and 5ms hard max on wired LAN; Wi-Fi is best-effort and may exceed that.
 
