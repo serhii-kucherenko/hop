@@ -190,6 +190,7 @@ fn discover_inner() -> Result<Vec<HidppTarget>> {
 
 /// Receivers often expose paired devices as generic "USB Receiver#N" with kind Other.
 /// Map distinct device indices on the same path to keyboard/mouse so per-kind maps work.
+#[cfg(any(test, target_os = "macos", target_os = "windows"))]
 fn assign_kinds_for_receiver_slots(targets: &mut [HidppTarget]) {
     use std::collections::HashMap;
     let mut by_path: HashMap<Vec<u8>, Vec<usize>> = HashMap::new();
